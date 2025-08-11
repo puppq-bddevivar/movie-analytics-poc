@@ -1,0 +1,12 @@
+
+bigquery:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: movie-analytics-poc
+      dataset: movies_dataset
+      keyfile: ../../key.json
+      threads: 1
+      timeout_seconds: 300

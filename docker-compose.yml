@@ -1,0 +1,50 @@
+
+services:
+  fake-gcs:
+    image: fsouza/fake-gcs-server
+    container_name: fake-gcs
+    ports:
+      - "4443:4443"
+    command: ["-scheme", "http", "-port", "4443", "-backend", "memory"]
+
+  pubsub:
+    image: google/cloud-sdk:latest
+    container_name: pubsub
+    platform: linux/amd64
+    ports:
+      - "8085:8085"
+    command: ["gcloud", "beta", "emulators", "pubsub", "start", "--host-port=0.0.0.0:8085"]
+    environment:
+      - PUBSUB_PROJECT_ID=poc-project
+      - PUBSUB_EMULATOR_HOST=localhost:8085
+
+  cloudfunctions:
+    build: ./docker/cloudfunctions
+    container_name: cloudfunctions
+    ports:
+      - "8081:8080"
+    depends_on:
+      - fake-gcs
+      - pubsub
+    environment:
+      CSV_PATH: /data/netflix_list.csv
+    volumes:
+      - ./data:/data
+
+  fastapi:
+    build: ./docker/fastapi
+    container_name: fastapi
+    ports:
+      - "8000:8000"
+    depends_on:
+      - pubsub
+      - fake-gcs
+
+  dbt:
+    build: ./docker/dbt
+    container_name: dbt
+    volumes:
+      - ./dbt:/app
+    stdin_open: true
+    tty: true
+

@@ -1,0 +1,3 @@
+google-cloud-pubsub
+dbt-core
+dbt-bigquery

@@ -1,0 +1,23 @@
+{
+  "project": "movie-analytics-poc",
+  "region": "us-central1",
+  "datasets": [
+    {
+      "name": "sales_data",
+      "schema_version": "v1.0",
+      "description": "Sales data for PoC transformations"
+    },
+    {
+      "name": "customer_data",
+      "schema_version": "v1.0",
+      "description": "Customer records for integration tests"
+    }
+  ],
+  "api_endpoints": [
+    {
+      "path": "/datasets",
+      "method": "GET",
+      "description": "List all datasets in metadata"
+    }
+  ]
+}

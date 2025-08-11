@@ -1,0 +1,6 @@
+.venv
+.env
+key.json
+.idea/*
+.DS_Store
+.github

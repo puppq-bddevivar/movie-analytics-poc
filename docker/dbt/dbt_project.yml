@@ -1,0 +1,5 @@
+name: movie_analytics
+version: '1.0'
+profile: bigquery
+model-paths: ['models']
+

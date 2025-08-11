@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: netflix_list
+    description: "List of Netflix shows and movies"
+    columns:
+      - name: imdb_id
+        description: "Unique identifier for the show"
+        tests:
+          - unique
+          - not_null
+      - name: title
+        description: "Title of the show or movie"
+        tests:
+          - not_null
+      - name: director
+        description: "Director of the show or movie"
+      - name: cast
+        description: "Cast members"
+      - name: country
+        description: "Country of origin"
+      - name: date_added
+        description: "Date the show or movie was added to Netflix"
+      - name: release_year
+        description: "Year the show or movie was released"
+      - name: rating
+        description: "Netflix rating (e.g., TV-MA, PG)"
+      - name: duration
+        description: "Duration (e.g., 90 min, 1 Season)"
+      - name: listed_in
+        description: "Genres"
+      - name: description
+        description: "Summary description"
